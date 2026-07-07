@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kartu File</title>
+<style>
+  :root{
+    --merah-gelap:#3a0407;
+    --merah-utama:#a6111b;
+    --merah-terang:#e21f2b;
+    --merah-neon:#ff3b45;
+    --emas:#e8b34a;
+    --putih:#fbf3ee;
+    --abu:#c9a6a4;
+  }
+
+  *{box-sizing:border-box;}
+
+  html,body{
+    height:100%;
+    margin:0;
+    font-family:'Segoe UI', sans-serif;
+    background:
+      radial-gradient(circle at 20% 15%, rgba(255,59,69,0.25), transparent 40%),
+      radial-gradient(circle at 80% 85%, rgba(166,17,27,0.35), transparent 45%),
+      linear-gradient(160deg, #1a0203 0%, #2b0405 45%, #170203 100%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+  }
+
+  /* partikel ambang latar */
+  .glow-orb{
+    position:fixed;
+    border-radius:50%;
+    filter:blur(60px);
+    opacity:0.5;
+    pointer-events:none;
+    animation:melayang 9s ease-in-out infinite;
+  }
+  .glow-orb.a{width:260px;height:260px;background:var(--merah-neon);top:-80px;left:-80px;}
+  .glow-orb.b{width:220px;height:220px;background:var(--emas);bottom:-60px;right:-60px;animation-delay:2s;}
+
+  @keyframes melayang{
+    0%,100%{transform:translateY(0) translateX(0);}
+    50%{transform:translateY(-25px) translateX(15px);}
+  }
+
+  .kartu{
+    position:relative;
+    width:340px;
+    background:linear-gradient(155deg, rgba(58,4,7,0.9), rgba(20,2,3,0.92));
+    border:1px solid rgba(255,59,69,0.35);
+    border-radius:22px;
+    padding:26px 24px 24px;
+    box-shadow:
+      0 25px 60px -20px rgba(0,0,0,0.7),
+      0 0 0 1px rgba(255,255,255,0.03) inset,
+      0 0 40px -10px rgba(226,31,43,0.4);
+    backdrop-filter: blur(14px);
+    animation:mengambang 5s ease-in-out infinite;
+    cursor:grab;
+  }
+  .kartu:active{cursor:grabbing;}
+
+  @keyframes mengambang{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-14px);}
+  }
+
+  /* header: foto profil + nama pengguna */
+  .header-user{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:22px;
+  }
+
+  .foto-wrap{
+    position:relative;
+    width:46px;
+    height:46px;
+    flex:none;
+  }
+
+  .foto-profil{
+    width:46px;
+    height:46px;
+    border-radius:50%;
+    object-fit:cover;
+    border:2px solid var(--merah-neon);
+    box-shadow:0 0 12px rgba(255,59,69,0.6);
+    display:block;
+    background:linear-gradient(135deg,#5a0d10,#2b0405);
+  }
+
+  .foto-wrap input[type="file"]{
+    position:absolute;
+    inset:0;
+    opacity:0;
+    cursor:pointer;
+  }
+
+  .foto-edit-badge{
+    position:absolute;
+    bottom:-2px;
+    right:-2px;
+    width:16px;
+    height:16px;
+    background:var(--emas);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:9px;
+    color:#2b0405;
+    border:2px solid #1a0203;
+    pointer-events:none;
+  }
+
+  .nama-pengguna{
+    color:var(--putih);
+    font-size:13.5px;
+    font-weight:600;
+    letter-spacing:0.2px;
+    outline:none;
+    border-bottom:1px dashed transparent;
+    transition:border-color .2s;
+    max-width:220px;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .nama-pengguna:hover, .nama-pengguna:focus{
+    border-color:var(--abu);
+  }
+  .label-kecil{
+    color:var(--abu);
+    font-size:10.5px;
+    letter-spacing:0.5px;
+    text-transform:uppercase;
+    margin-top:1px;
+  }
+
+  /* ikon file */
+  .icon-file{
+    width:64px;
+    height:64px;
+    margin:4px auto 18px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(150deg, var(--merah-utama), #6e0c12);
+    border-radius:16px;
+    box-shadow:0 10px 25px -8px rgba(226,31,43,0.6), inset 0 0 0 1px rgba(255,255,255,0.08);
+  }
+  .icon-file svg{width:30px;height:30px;}
+
+  /* info file */
+  .info-file{
+    text-align:center;
+    margin-bottom:22px;
+  }
+
+  .nama-file{
+    color:var(--putih);
+    font-size:16.5px;
+    font-weight:700;
+    outline:none;
+    border-bottom:1px dashed transparent;
+    padding:2px 4px;
+    border-radius:4px;
+    transition:border-color .2s, background .2s;
+    display:inline-block;
+    max-width:100%;
+    word-break:break-word;
+  }
+  .nama-file:hover, .nama-file:focus{
+    border-color:var(--merah-neon);
+    background:rgba(255,59,69,0.08);
+  }
+
+  .ukuran-file{
+    color:var(--abu);
+    font-size:12.5px;
+    margin-top:6px;
+    outline:none;
+    display:inline-block;
+    border-bottom:1px dashed transparent;
+    padding:1px 4px;
+    border-radius:4px;
+    transition:border-color .2s, background .2s;
+  }
+  .ukuran-file:hover, .ukuran-file:focus{
+    border-color:var(--abu);
+    background:rgba(255,255,255,0.05);
+  }
+
+  /* garis pemisah */
+  .pemisah{
+    height:1px;
+    background:linear-gradient(90deg, transparent, rgba(255,59,69,0.4), transparent);
+    margin:18px 0;
+  }
+
+  /* tombol unduh */
+  .btn-link{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    width:100%;
+    padding:13px 16px;
+    background:linear-gradient(135deg, var(--merah-terang), var(--merah-utama));
+    color:var(--putih);
+    text-decoration:none;
+    font-size:14px;
+    font-weight:700;
+    letter-spacing:0.3px;
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,0.15);
+    box-shadow:0 12px 25px -10px rgba(226,31,43,0.7);
+    transition:transform .18s ease, box-shadow .18s ease, filter .18s ease;
+  }
+  .btn-link:hover{
+    transform:translateY(-2px);
+    filter:brightness(1.08);
+    box-shadow:0 16px 30px -10px rgba(255,59,69,0.8);
+  }
+  .btn-link:active{
+    transform:translateY(0px) scale(0.98);
+  }
+  .btn-link svg{width:16px;height:16px;}
+
+  .catatan-kecil{
+    text-align:center;
+    color:var(--abu);
+    font-size:10.5px;
+    margin-top:12px;
+    opacity:0.7;
+  }
+</style>
+</head>
+<body>
+
+<div class="glow-orb a"></div>
+<div class="glow-orb b"></div>
+
+<div class="kartu" id="kartuMengambang">
+
+  <div class="header-user">
+    <div class="foto-wrap">
+      <img src="https://i.ibb.co.com/HLZBRF6G/1783423000142.png" class="foto-profil" id="fotoProfil" alt="Foto profil">
+      <div class="foto-edit-badge">✎</div>
+      <input type="file" accept="image/*" id="inputFoto" title="Klik untuk ganti foto">
+    </div>
+    <div>
+      <div class="nama-pengguna" contenteditable="true" spellcheck="false">novarixion</div>
+      <div class="label-kecil">generate by nova</div>
+    </div>
+  </div>
+
+  <div class="icon-file">
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Z" stroke="#fbf3ee" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M14 2v6h6" stroke="#e8b34a" stroke-width="1.6" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <div class="info-file">
+    <div class="nama-file" contenteditable="true" spellcheck="false">axerondroid.zip</div>
+    <br>
+    <span class="ukuran-file" contenteditable="true" spellcheck="false">5.76 kb</span>
+  </div>
+
+  <div class="pemisah"></div>
+
+  <a href="https://www.mediafire.com/file/bf0h6uwinlfe5pk/axerondroid.7z/file" target="_blank" rel="noopener" class="btn-link">
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 3v12m0 0-4-4m4 4 4-4M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2" stroke="#fbf3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    download
+  </a>
+
+  <div class="catatan-kecil">
+    AXERONDRID v1.2 is OUT! 🚀
+    The most stable Ax Manager plugin for gaming.
+    ✅ AI Game Mode (Standard & Medium)
+    ✅ Touch Manager (Sensitivity & Response Level 1-5)
+    ✅ Auto-Save Settings
+Boost Performance, Kill the Lag! 🔥
+</div>
+
+</div>
+
+<script>
+  const inputFoto = document.getElementById('inputFoto');
+  const fotoProfil = document.getElementById('fotoProfil');
+
+  inputFoto.addEventListener('change', function(e){
+    const file = e.target.files[0];
+    if(file){
+      const reader = new FileReader();
+      reader.onload = function(ev){
+        fotoProfil.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+  });
+
+  // ganti link tombol lewat prompt kalau mau custom (opsional, klik kanan judul file 2x cepat)
+  const namaFile = document.querySelector('.nama-file');
+  const tombolLink = document.querySelector('.btn-link');
+  namaFile.addEventListener('dblclick', function(){
+    const linkBaru = prompt('Masukkan link MediaFire untuk file ini:', tombolLink.href);
+    if(linkBaru){
+      tombolLink.href = linkBaru;
+    }
+  });
+</script>
+
+</body>
+</html>
